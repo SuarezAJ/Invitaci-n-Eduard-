@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17100b">
+  <title>Invitación | Eduard López</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Rye&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --brown: #2a170c;
+      --brown-dark: #120a06;
+      --leather: #6d3e1d;
+      --gold: #d9ad58;
+      --gold-light: #f5d895;
+      --cream: #f6ead2;
+      --white: #fffaf1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(217,173,88,.14), transparent 35%),
+        linear-gradient(145deg, #0c0704, #2a170c 48%, #100906);
+      color: var(--cream);
+      font-family: "Montserrat", sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .18;
+      background-image:
+        radial-gradient(#f5d895 0.7px, transparent 0.7px);
+      background-size: 18px 18px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+
+    .opening {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        linear-gradient(rgba(18,10,6,.78), rgba(18,10,6,.94)),
+        radial-gradient(circle at center, #70421f, #100906 70%);
+      transition: opacity .8s ease, visibility .8s ease;
+    }
+
+    .opening.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .opening-card {
+      width: min(430px, 100%);
+      text-align: center;
+      padding: 46px 28px;
+      border: 1px solid rgba(217,173,88,.65);
+      border-radius: 18px;
+      background: rgba(30,17,9,.84);
+      box-shadow: 0 25px 80px rgba(0,0,0,.65);
+      position: relative;
+    }
+
+    .opening-card::before,
+    .opening-card::after {
+      content: "✦";
+      position: absolute;
+      color: var(--gold);
+      font-size: 24px;
+    }
+
+    .opening-card::before { top: 18px; left: 20px; }
+    .opening-card::after { bottom: 18px; right: 20px; }
+
+    .small-label {
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      font-size: 11px;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+    }
+
+    .opening h1 {
+      font-family: "Rye", serif;
+      color: var(--gold-light);
+      font-size: clamp(32px, 10vw, 54px);
+      margin: 0 0 8px;
+      text-shadow: 0 3px 18px rgba(0,0,0,.6);
+    }
+
+    .opening p {
+      line-height: 1.7;
+      color: #eadbc2;
+      margin: 12px auto 26px;
+      max-width: 320px;
+    }
+
+    .open-btn {
+      border: 1px solid var(--gold);
+      color: #1b0d06;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      padding: 15px 28px;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 28px rgba(217,173,88,.22);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .open-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 34px rgba(217,173,88,.35);
+    }
+
+    .page {
+      width: min(760px, 100%);
+      margin: auto;
+      padding: 28px 18px 60px;
+    }
+
+    .invitation {
+      min-height: calc(100vh - 56px);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(217,173,88,.7);
+      border-radius: 22px;
+      padding: 58px 22px 42px;
+      background:
+        linear-gradient(rgba(27,15,8,.72), rgba(27,15,8,.9)),
+        radial-gradient(circle at 50% 10%, #70421f, transparent 38%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 4px);
+      box-shadow: 0 28px 90px rgba(0,0,0,.5);
+    }
+
+    .corner {
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border-color: rgba(217,173,88,.7);
+      border-style: solid;
+    }
+
+    .corner.tl { top: 16px; left: 16px; border-width: 1px 0 0 1px; border-radius: 16px 0 0 0; }
+    .corner.tr { top: 16px; right: 16px; border-width: 1px 1px 0 0; border-radius: 0 16px 0 0; }
+    .corner.bl { bottom: 16px; left: 16px; border-width: 0 0 1px 1px; border-radius: 0 0 0 16px; }
+    .corner.br { bottom: 16px; right: 16px; border-width: 0 1px 1px 0; border-radius: 0 0 16px 0; }
+
+    .lasso {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border: 2px solid rgba(217,173,88,.15);
+      border-radius: 50%;
+      transform: rotate(25deg);
+    }
+
+    .lasso.one { top: -150px; right: -100px; }
+    .lasso.two { bottom: -160px; left: -120px; }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .eyebrow {
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      font-size: 11px;
+      color: var(--gold-light);
+    }
+
+    .cowboy-icon {
+      font-size: 54px;
+      margin: 18px 0 2px;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,.5));
+    }
+
+    h2 {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(50px, 14vw, 92px);
+      font-weight: 400;
+      color: var(--gold-light);
+      line-height: .9;
+      margin: 10px 0 4px;
+      text-shadow: 0 3px 20px rgba(0,0,0,.6);
+    }
+
+    .name {
+      font-family: "Rye", serif;
+      font-size: clamp(34px, 9vw, 66px);
+      letter-spacing: .08em;
+      color: var(--white);
+      margin: 6px 0 14px;
+      text-transform: uppercase;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+      margin: 18px 0 28px;
+      color: var(--gold);
+    }
+
+    .divider span {
+      width: 90px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    .divider span:last-child {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .message {
+      max-width: 540px;
+      margin: auto;
+      line-height: 1.8;
+      color: #eadbc2;
+      font-size: 15px;
+    }
+
+    .details {
+      margin: 34px auto 26px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 570px;
+      border: 1px solid rgba(217,173,88,.35);
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(0,0,0,.18);
+    }
+
+    .detail {
+      padding: 22px 12px;
+      border-right: 1px solid rgba(217,173,88,.22);
+      border-bottom: 1px solid rgba(217,173,88,.22);
+    }
+
+    .detail:nth-child(2n) { border-right: 0; }
+    .detail:nth-child(n+3) { border-bottom: 0; }
+
+    .detail-icon {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .detail-label {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      color: var(--gold-light);
+      margin-bottom: 5px;
+    }
+
+    .detail-value {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .dress-code {
+      margin: 26px auto;
+      padding: 22px;
+      max-width: 570px;
+      border: 1px solid rgba(217,173,88,.55);
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(109,62,29,.25), rgba(0,0,0,.22));
+    }
+
+    .dress-code .hat {
+      font-size: 34px;
+      margin-bottom: 7px;
+    }
+
+    .dress-code strong {
+      display: block;
+      color: var(--gold-light);
+      font-family: "Rye", serif;
+      font-size: 20px;
+      margin-top: 5px;
+      letter-spacing: .05em;
+    }
+
+    .footer-message {
+      margin-top: 30px;
+      font-family: "Great Vibes", cursive;
+      color: var(--gold-light);
+      font-size: 30px;
+    }
+
+    .music-control {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 10;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: rgba(25,14,7,.9);
+      color: var(--gold-light);
+      cursor: pointer;
+      font-size: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,.4);
+    }
+
+    .fade-in {
+      animation: fadeInUp 1s both;
+    }
+
+    .delay-1 { animation-delay: .15s; }
+    .delay-2 { animation-delay: .3s; }
+    .delay-3 { animation-delay: .45s; }
+    .delay-4 { animation-delay: .6s; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .spark {
+      position: fixed;
+      width: 4px;
+      height: 4px;
+      background: var(--gold-light);
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: .65;
+      animation: float 7s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(.5); opacity: 0; }
+      15% { opacity: .7; }
+      85% { opacity: .7; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    @media (max-width: 480px) {
+      .page { padding: 10px; }
+      .invitation { padding: 48px 15px 35px; border-radius: 16px; }
+      .details { grid-template-columns: 1fr; }
+      .detail, .detail:nth-child(n) {
+        border-right: 0;
+        border-bottom: 1px solid rgba(217,173,88,.22);
+      }
+      .detail:last-child { border-bottom: 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <!--
+    IMPORTANTE:
+    1. Coloca tu canción en la misma carpeta que este archivo.
+    2. Renómbrala a: musica.mp3
+    3. La canción indicada es "El Mejor Caballo" de Yeison Jiménez. Debes tener el archivo de audio y colocarlo junto a este HTML.
+    4. El primer toque en "Abrir invitación" activa la música.
+    Esto es necesario porque los navegadores móviles suelen bloquear
+    el autoplay sin interacción del usuario.
+  -->
+
+  <div class="opening" id="opening">
+    <div class="opening-card">
+      <div class="small-label">Una invitación especial</div>
+      <h1>Eduard López</h1>
+      <p>
+        Hay momentos que merecen celebrarse con buena compañía.
+        Ponte tu mejor estilo vaquero y acompáñanos a celebrar a Eduard.
+      </p>
+      <button class="open-btn" id="openBtn">🤠 Abrir invitación</button>
+    </div>
+  </div>
+
+  <audio id="music" loop preload="auto">
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <main class="page">
+    <section class="invitation">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+      <div class="lasso one"></div>
+      <div class="lasso two"></div>
+
+      <div class="content">
+        <div class="eyebrow fade-in">Estás cordialmente invitado</div>
+
+        <div class="cowboy-icon fade-in delay-1">🤠</div>
+
+        <h2 class="fade-in delay-1">Celebramos</h2>
+
+        <div class="name fade-in delay-2">Eduard López</div>
+
+        <div class="divider fade-in delay-2">
+          <span></span> ✦ <span></span>
+        </div>
+
+        <p class="message fade-in delay-3">
+          Prepárate para una celebración con mucho estilo,
+          buena compañía y ese toque de aventura que nunca puede faltar.
+          ¡Será un gusto compartir este día contigo!
+        </p>
+
+        <div class="details fade-in delay-3">
+          <div class="detail">
+            <div class="detail-icon">📅</div>
+            <span class="detail-label">Fecha</span>
+            <span class="detail-value">Sábado 12 de septiembre</span>
+          </div>
+
+          <div class="detail">
+            <div class="detail-icon">⏰</div>
+            <span class="detail-label">Hora</span>
+            <span class="detail-value">3:00 p. m.</span>
+          </div>
+
+          <div class="detail">
+            <div class="detail-icon">📍</div>
+            <span class="detail-label">Lugar</span>
+            <a href="https://maps.app.goo.gl/dAiWQGpFhTm3fZoA7?g_st=iw" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">Silvania, Cundinamarca<br>Vereda Azafranal Alto<br><small style="color:#d9ad58;">📍 Abrir en Maps</small></a>
+          </div>
+
+          <div class="detail">
+            <div class="detail-icon">🎂</div>
+            <span class="detail-label">Celebración</span>
+            <span class="detail-value">Cumpleaños</span>
+          </div>
+        </div>
+
+        <div class="dress-code fade-in delay-4">
+          <div class="hat">🤠</div>
+          <div class="eyebrow">Dress Code</div>
+          <strong>VAQUEROS</strong>
+          <div style="margin-top:8px; color:#eadbc2; font-size:13px;">
+            Sombrero, botas, denim y mucho estilo.
+          </div>
+        </div>
+
+        <p class="message fade-in delay-4" style="margin-top:20px;font-size:12px;">Toca la ubicación para abrirla directamente en Google Maps.</p>
+
+        <div class="footer-message fade-in delay-4">
+          ¡Te esperamos!
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="music-control" id="musicBtn" aria-label="Pausar música" title="Música">🔊</button>
+
+  <script>
+    const opening = document.getElementById("opening");
+    const openBtn = document.getElementById("openBtn");
+    const music = document.getElementById("music");
+    const musicBtn = document.getElementById("musicBtn");
+
+    openBtn.addEventListener("click", async () => {
+      opening.classList.add("hidden");
+
+      try {
+        await music.play();
+        musicBtn.textContent = "🔊";
+        musicBtn.setAttribute("aria-label", "Pausar música");
+      } catch (error) {
+        musicBtn.textContent = "🔇";
+      }
+    });
+
+    musicBtn.addEventListener("click", async () => {
+      if (music.paused) {
+        try {
+          await music.play();
+          musicBtn.textContent = "🔊";
+        } catch (error) {}
+      } else {
+        music.pause();
+        musicBtn.textContent = "🔇";
+      }
+    });
+
+    // Destellos decorativos
+    for (let i = 0; i < 18; i++) {
+      const spark = document.createElement("div");
+      spark.className = "spark";
+      spark.style.left = Math.random() * 100 + "vw";
+      spark.style.animationDelay = (Math.random() * 7) + "s";
+      spark.style.animationDuration = (5 + Math.random() * 5) + "s";
+      document.body.appendChild(spark);
+    }
+  </script>
+</body>
+</html>
